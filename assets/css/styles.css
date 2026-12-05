@@ -1,0 +1,12 @@
+
+@font-face {
+    font-family: 'DTGetaiGrotesk';
+    src: url('/fonts/DTGetaiGroteskDisplay-Black.woff') format('woff');
+    font-style: normal;
+    font-display: swap; /* Shows fallback text while the custom font loads */
+  }
+  
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DTGetaiGrotesk';
+  }

@@ -10,12 +10,28 @@ $success: #3B2508,
 $dark: #3B2508,
 $light: #F9F7F0,
 $warning: #FF6E0D,
-$size-1: 3.5rem,
-$family-primary: "Geist Pixel"
+$size-1: 4rem,
+$family-primary: "Geist Mono",
+$family-secondary: "DTGetaiGrotesk"
 );
 
-// custom css
+// ----------------------- custom css
 
+
+@font-face {
+  font-family: 'DTGetaiGrotesk';
+  src: url('../fonts/DTGetaiGroteskDisplay-Black.woff') format('woff'), url('../fonts/DTGetaiGroteskDisplay-Black.ttf') format('ttf');
+  font-style: normal;
+  font-display: swap; /* Shows fallback text while the custom font loads */
+}
+
+
+h1, h2, h3, h4, h5, h6, .title {
+  font-family: 'DTGetaiGrotesk';
+}
+
+
+// light & dark mode switch
 .theme-switch {
     position: relative;
     display: inline-flex;

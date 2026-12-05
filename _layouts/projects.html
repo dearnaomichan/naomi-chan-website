@@ -1,0 +1,38 @@
+---
+layout: default
+---
+
+<article class="section">
+  <div class="container">
+    <div class="columns">
+      <div class="column is-one-third">
+
+        <!-- main info -->
+        <header class="mb-6">
+          {% if page.year %}
+            <p class="is-size-7 is-uppercase has-text-weight-semibold has-text-grey">{{ page.year }}</p>
+          {% endif %}
+          <h1 class="title is-1">{{ page.title | escape }}</h1>
+          {% if page.subtitle %}
+            <p class="subtitle is-4">{{ page.subtitle | escape }}</p>
+          {% endif %}
+        </header>
+
+      </div>
+
+      <div class="column">
+
+        {% if page.image %}
+            <img src="{{ page.image }}" alt="">
+          {% endif %}
+      </div>
+
+    </div>
+
+
+    
+    <div class="content">
+      {{ content }}
+    </div>
+  </div>
+</article>

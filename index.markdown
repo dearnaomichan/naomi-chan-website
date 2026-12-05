@@ -14,7 +14,7 @@ layout: default
       <div class="columns is-multiline">
         <!-- Big Name / Logo mark (brutalist, massive screen-filling text) -->
         <div class="column is-12 mb-6">
-          <img class="theme-lockup" src="{{ '/assets/images/naomi-chan-lockup.svg' | relative_url }}" alt="Naomi Chan Lockup">
+        <h1 class="title is-size-1">Naomi Chan</h1>
         </div>
 
   <!-- Big Description & Metadata Column Grid -->
@@ -23,7 +23,7 @@ layout: default
   
   <!-- Big title -->
   <div class="column is-6">
-    <p class="title is-2">Digital Designer &amp; Creative Developer.</p>
+    <p class="subtitle is-2">Digital Designer &amp; Creative Developer.</p>
   </div>
 
 
@@ -51,25 +51,13 @@ layout: default
  
 
 <div class="container">
-  <p class="title is-1">Crafting experiences at the intersection of code and design.</p>
+  <p class="subtitle is-1">Crafting experiences at the intersection of code and design.</p>
 </div>
 
-  <!-- Minimal Footer -->
-  <!-- <footer class="footer has-background-black has-text-grey-light py-5 px-5">
-    <div class="container is-fluid">
-      <div class="columns is-vcentered is-mobile is-multiline">
-        <div class="column is-6-tablet is-12-mobile mb-3-mobile">
-          <p class="is-size-7 is-uppercase tracking-wider">
-            &copy; {{ site.time | date: "%Y" }} NAOMI CHAN. All rights reserved.
-          </p>
-        </div>
-        <div class="column is-6-tablet is-12-mobile has-text-right-tablet">
-          <p class="is-size-7 is-uppercase">
-            Built by me 
-          </p>
-         <a  class="is-size-7 is-uppercase" href="https://github.com/AntoineVRM/VRM-HIKARU/tree/main?ref=uncut.wtf">Font by Antoine Sigur</a>
-        </div>
-      </div>
-    </div>
-  </footer> -->
+
+
+{% assign sorted_projects = site.projects | sort: "order" %}
+{% for project in sorted_projects %}
+  <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+{% endfor %}
 

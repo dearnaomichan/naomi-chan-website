@@ -58,3 +58,16 @@ plugins:
 sass:
   sass_dir: _sass
   style: compressed
+
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "projects"

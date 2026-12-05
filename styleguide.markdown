@@ -16,7 +16,8 @@ permalink: /styleguide/
 
     <div class="mb-6">
         <h2 class="title is-4">00. Lockup</h2>
-      <img class="theme-lockup" src="{{ '/assets/images/naomi-chan-lockup.svg' | relative_url }}" alt="Naomi Chan Lockup">
+        <h1 class="title is-1">Naomi Chan</h1>
+      <!-- <img class="theme-lockup" src="{{ '/assets/images/naomi-chan-lockup.svg' | relative_url }}" alt="Naomi Chan Lockup"> -->
 
     </div>
 
