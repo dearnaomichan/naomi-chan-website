@@ -1,21 +1,39 @@
 
   <!-- Minimal Footer -->
-  <footer class="footer has-background-black has-text-grey-light py-5 px-5">
+  <footer class="footer has-background-primary-00 has-text-light py-5 px-5">
     <div class="container is-fluid">
-      <div class="columns is-vcentered is-mobile is-multiline">
-        <div class="column is-6-tablet is-12-mobile mb-3-mobile">
-          <p class="is-size-7 is-uppercase">
+      <div class="columns is-vcentered is-multiline">
+
+        <div class="column  mb-3-mobile">
+          <p class="is-uppercase">
             &copy; {{ site.time | date: "%Y" }} Naomi Chan. All rights reserved.
           </p>
+         
         </div>
-        <div class="column is-6-tablet is-12-mobile has-text-right-tablet">
-          <p class="is-size-7">
-            <!-- Built by me  -->
-            {%- if site.email -%}
+
+        <div class="column  has-text-right-tablet">
+          <div class="live-clocks is-uppercase tracking-wider">
+            <span class="mr-4">My time <time id="my-time">--:-- --</time></span>
+            <span>Your time <time id="visitor-time">--:-- --</time></span>
+          </div>
+        </div>
+
+        <div class="column is-flex is-justify-content-end is-align-items-center">
+          <!-- <a href="https://www.instagram.com/ohmi.design/">
+            <img class="is-width-25px" target="_blank" src="{{ '/assets/images/Instagram_Glyph_White.svg' | relative_url }}" alt="IG logo"></a> -->
+
+            <div class="buttons">
+              <a href="https://www.instagram.com/ohmi.design/" target="_blank"  class="button is-rounded is-outlined is-light ml-6">follow</a>
+
+              <a href="mailto:{{ site.email }}" class="button is-rounded  is-primary">contact</a>
+            </div>
+            <!-- {%- if site.email -%}
             <p><a class="is-size-7" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-            {%- endif -%}
-          </p>
+            {%- endif -%} -->
         </div>
+
+
+
       </div>
     </div>
   </footer>

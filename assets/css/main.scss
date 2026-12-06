@@ -15,8 +15,11 @@ $family-primary: "Geist Mono",
 $family-secondary: "DTGetaiGrotesk"
 );
 
+
+
 // ----------------------- custom css
 
+// FONTS
 
 @font-face {
   font-family: 'DTGetaiGrotesk';
@@ -29,6 +32,11 @@ $family-secondary: "DTGetaiGrotesk"
 h1, h2, h3, h4, h5, h6, .title {
   font-family: 'DTGetaiGrotesk';
 }
+
+.title.is-huge {
+  font-size: 6rem
+}
+
 
 // Minimalist Navbar
 .navbar {
@@ -94,6 +102,32 @@ h1, h2, h3, h4, h5, h6, .title {
 
 
 
+
+
+// SIZES (primarily for images)
+.is-width-25px {
+  width: 25px
+}
+
+.is-width-50px {
+  width: 50px
+}
+
+.is-width-100px {
+  width: 100px;
+}
+
+
+// LINE BREAK
+
   hr {
     margin: .75rem 0;
   }
+
+
+  .is-round {
+    border-radius: 20px;
+  }
+
+
+

@@ -35,3 +35,33 @@
       });
     });
   });
+
+
+
+  // Live Clocks: My Time (Seattle / Pacific) vs. Visitor Time
+const myTimeEl = document.getElementById('my-time');
+const visitorTimeEl = document.getElementById('visitor-time');
+
+if (myTimeEl && visitorTimeEl) {
+  const myTimeFormatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+
+  const visitorTimeFormatter = new Intl.DateTimeFormat('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+
+  function updateClocks() {
+    const now = new Date();
+    myTimeEl.textContent = myTimeFormatter.format(now);
+    visitorTimeEl.textContent = visitorTimeFormatter.format(now);
+  }
+
+  updateClocks();
+  setInterval(updateClocks, 1000);
+}
