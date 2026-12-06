@@ -34,7 +34,7 @@ h1, h2, h3, h4, h5, h6, .title {
 }
 
 .title.is-huge {
-  font-size: 6rem
+  font-size: 20rem
 }
 
 
@@ -131,3 +131,24 @@ h1, h2, h3, h4, h5, h6, .title {
 
 
 
+// Home Hero
+#hero-bounds {
+  position: relative;
+  overflow: hidden; // Keeps letters visually clipped if dragged right to the edge
+}
+
+.split-char {
+  display: inline-block;
+  cursor: grab;
+  user-select: none; // Prevents accidental text highlighting while dragging
+  touch-action: none; // Ensures smooth touch dragging on mobile without page scrolling
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.split-space {
+  display: inline-block;
+  width: 0.3em; // Preserves the word gap between "Naomi" and "Chan"
+}
