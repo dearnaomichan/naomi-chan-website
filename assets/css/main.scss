@@ -30,54 +30,70 @@ h1, h2, h3, h4, h5, h6, .title {
   font-family: 'DTGetaiGrotesk';
 }
 
+// Minimalist Navbar
+.navbar {
+  border-bottom: 1px solid var(--bulma-border);
+  padding: 0.5rem 0;
 
-// light & dark mode switch
+  .navbar-item {
+    background-color: transparent !important;
+    letter-spacing: 0.04em;
+
+    &:hover {
+      color: var(--bulma-primary);
+    }
+  }
+
+  // Keep mobile dropdown clean and flat
+  @media screen and (max-width: 1023px) {
+    .navbar-menu {
+      box-shadow: none;
+      border-top: 1px solid var(--bulma-border);
+      background-color: var(--bulma-scheme-main);
+    }
+  }
+}
+
+// Pill Theme Switch
 .theme-switch {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    width: 44px;
-    height: 24px;
-    padding: 2px;
-    border: 1px solid var(--bulma-border);
-    border-radius: 9999px;
-    background-color: var(--bulma-scheme-main-ter);
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-  
-    &:focus-visible {
-      outline: 2px solid var(--bulma-primary);
-      outline-offset: 2px;
-    }
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  border: 1px solid var(--bulma-border);
+  border-radius: 9999px;
+  background-color: var(--bulma-scheme-main-ter);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--bulma-primary);
+    outline-offset: 2px;
   }
-  
+}
+
+.theme-switch__thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--bulma-text-strong);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+[data-theme="dark"] .theme-switch {
+  background-color: var(--bulma-primary);
+  border-color: var(--bulma-primary);
+
   .theme-switch__thumb {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background-color: var(--bulma-text-strong);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transform: translateX(20px);
+    background-color: var(--bulma-primary-invert);
   }
-  
-  // Slide thumb right when dark mode is active
-  [data-theme="dark"] .theme-switch {
-    background-color: var(--bulma-primary);
-    border-color: var(--bulma-primary);
-  
-    .theme-switch__thumb {
-      transform: translateX(20px);
-      background-color: var(--bulma-primary-invert);
-    }
-  }
+}
 
 
 
-//   Lockup inverted on darkmode
-
-.theme-lockup {
-    transition: filter 0.2s ease;
-  }
-  
-  [data-theme="dark"] .theme-lockup {
-    filter: invert(1);
+  hr {
+    margin: .75rem 0;
   }

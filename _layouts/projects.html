@@ -5,25 +5,43 @@ layout: default
 <article class="section">
   <div class="container">
     <div class="columns">
-      <div class="column is-one-third">
+      <div class="column is-two-fifths">
 
         <!-- main info -->
         <header class="mb-6">
           {% if page.year %}
-            <p class="is-size-7 is-uppercase has-text-weight-semibold has-text-grey">{{ page.year }}</p>
+            <p class="is-size-7 is-uppercase">{{ page.year }}</p>
           {% endif %}
           <h1 class="title is-1">{{ page.title | escape }}</h1>
           {% if page.subtitle %}
-            <p class="subtitle is-4">{{ page.subtitle | escape }}</p>
+            <p class="subtitle is-5 mt-3">{{ page.subtitle | escape }}</p>
           {% endif %}
         </header>
+
+        <div class="columns">
+          {% if page.category %}
+          <div class="column">
+            <p class="is-size-7 is-uppercase">Category</p>
+            <hr>
+            <p class="subtitle is-6 mt-3">{{ page.category | escape }}</p>
+            {% endif %}
+
+          </div>
+          {% if page.role %}
+          <div class="column">
+            <p class="is-size-7 is-uppercase">Role</p>
+            <hr>
+            <p class="subtitle is-6 mt-3">{{ page.role | escape }}</p>
+          </div>
+          {% endif %}
+        </div>
 
       </div>
 
       <div class="column">
 
         {% if page.image %}
-            <img src="{{ page.image }}" alt="">
+            <img src="{{ page.image | relative_url }}" alt="">
           {% endif %}
       </div>
 
