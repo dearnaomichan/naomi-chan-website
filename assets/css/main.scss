@@ -4,8 +4,8 @@
 
 @use "bulma" with (
 $text: #3B2508,
-$primary: #FABFFF,
-$link: #A8DB0E,
+$primary: #A8DB0E,
+$link: #FABFFF,
 $info:  #000000,
 $success: #3B2508,
 $dark: #3B2508,
@@ -46,6 +46,11 @@ $widescreen-max: $fullhd - 1px;     // 1407px
 
 h1, h2, h3, h4, h5, h6, .title {
   font-family: 'DTGetaiGrotesk';
+}
+
+.is-getai {
+  font-family: 'DTGetaiGrotesk';
+
 }
 
 .title.is-huge {
@@ -200,4 +205,13 @@ hr {
 .split-space {
   display: inline-block;
   width: 0.3em; // Preserves the word gap between "Naomi" and "Chan"
+}
+
+.mouse-creep {
+  width: 80px;
+  height: 80px;
+  border-radius: 0 99px 99px 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

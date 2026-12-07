@@ -154,6 +154,22 @@ if (nameHeading && heroBounds) {
 }
 
 
+// mouse creep
+
+    gsap.set(".mouse-creep", {xPercent: -50, yPercent: -120});
+    
+    let xTo = gsap.quickTo(".mouse-creep", "x", {duration: 0.5, ease: "power.out"}),
+        yTo = gsap.quickTo(".mouse-creep", "y", {duration: 0.5, ease: "power.out"});
+    
+    window.addEventListener("mousemove", e => {
+      xTo(e.clientX);
+      yTo(e.clientY);
+    });
+    
+    
+    
+
+
 // link split text and load in
 gsap.registerPlugin(SplitText);
 gsap.registerPlugin(ScrollTrigger);
