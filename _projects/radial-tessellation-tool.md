@@ -1,7 +1,12 @@
 ---
-title: Radial Tessellation Tool
+title: Tile Maker
 subtitle: Interactive p5.js symmetry & generative tile editor
 order: 1
+image: /assets/images/jennyalamode.png
+thumbnail: /assets/images/bamboobeats-thumbnail.png
+year: 2020
+role: UX/UI Designer
+category: Interactive
 ---
 
 Case study content goes here.

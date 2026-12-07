@@ -108,6 +108,7 @@ if (nameHeading && heroBounds) {
       ease: 'sine.inOut',
       repeat: -1,
       yoyo: true,
+      smartWrap: true
     });
     floatTweens.set(el, tween);
   }
@@ -151,3 +152,87 @@ if (nameHeading && heroBounds) {
     });
   });
 }
+
+
+// link split text and load in
+gsap.registerPlugin(SplitText);
+gsap.registerPlugin(ScrollTrigger);
+
+let split = SplitText.create(".job-role", {
+    type: "words"
+})
+
+gsap.from(split.words, {
+    yPercent: "random([-100,100])",
+    rotation: "random([-15,15])",
+    ease: "back.out",
+    autoAlpha:0,
+    stagger: {
+        amount: .5,
+        from: "random",
+        // repeat: -1,
+        // yoyo: true
+    }
+})
+
+
+let introText = SplitText.create(".intro-text", {
+    type: "words"
+})
+
+gsap.from(introText.words, {
+    scrollTrigger: ".intro-text",
+    yPercent: "random([-100,100])",
+    rotation: "random([-15,15])",
+    ease: "back.out",
+    autoAlpha:0,
+    stagger: {
+        amount: .5,
+        from: "random",
+        // repeat: -1,
+        // yoyo: true
+    }
+})
+
+
+
+// navbar links animation
+const items = document.querySelectorAll("a.navbar-item")
+gsap.defaults({duration:0.3})
+
+
+items.forEach(function(item, index){
+// Split the link text into individual character elements
+    const split = SplitText.create(item, {
+        type: "chars",
+        charsClass: "nav-char"
+      });
+
+// Ensure inline characters can transform cleanly
+    // gsap.set(split.chars, { display: "inline-block" });
+
+// check each item in the query selector all
+const tl = gsap.timeline({ paused: true });
+    tl.to(split.chars, {
+        y: -5,
+        duration: 0.10,
+        ease: "power2.out",
+        yoyo: true,
+        repeat: 1,
+        stagger: 0.04
+    });
+
+//check which item is being hovered and what its supposed to do
+// common mouse events! 
+	item.addEventListener("mouseenter", function(){
+		tl.restart()
+	})
+	// ^play timeline
+	
+	// item.addEventListener("mouseleave", function(){
+	// 	tl.reverse()
+	// })
+	// reverse timeline
+	
+})
+

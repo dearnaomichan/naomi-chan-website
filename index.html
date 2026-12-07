@@ -5,8 +5,8 @@
 layout: default
 ---
  
-
-<section id="hero-bounds" class="hero is-medium  has-background-primary is-round">
+<!-- hero section + name -->
+<section id="hero-bounds" class="hero is-medium  has-background-danger is-round">
   <div class="hero-body">
     <div class="container">
       <h1 class="title is-huge split-float-name has-text-centered is-primary" aria-label="Naomi Chan">
@@ -18,12 +18,8 @@ layout: default
 
 
 
-<!-- hero section -->
-<div class="is-flex is-flex-direction-column justify-content-space-between">
-
-  <div class="container">
-      <p class="subtitle is-2">Crafting experiences at the intersection of code and design.</p>
-  </div>
+<!-- main info section -->
+<div class="is-flex is-flex-direction-column justify-content-space-between my-6 py-6">
 
   <div class="columns is-multiline">
 
@@ -31,15 +27,15 @@ layout: default
     <div class="column is-12">
       <div class="columns is-variable is-8">
 
-        <!-- Big title -->
+        <!-- job role -->
         <div class="column is-6">
-          <p class="subtitle is-2">Digital Designer &amp; Creative Developer.</p>
+          <p class="subtitle is-3 job-role">Digital Designer &amp; Creative Developer.</p>
         </div>
 
 
         <div class="column is-3 is-offset-1">
-          <div class="content is-size-7">
-            <p class="mb-1 is-size-6">Focus</p>
+          <div class="content is-size-6">
+            <p class="mb-1 is-size-5">Focus</p>
             <p class="mb-0">Creative Coding</p>
             <p class="mb-0">Web Development</p>
             <p class="mb-0">Graphic Design</p>
@@ -48,8 +44,8 @@ layout: default
 
 
         <div class="column is-2">
-          <div class="content is-size-7">
-            <p class="mb-1 is-size-6">Location</p>
+          <div class="content is-size-6">
+            <p class="mb-1 is-size-5">Location</p>
             <p>Seattle, WA <br> 47.6062° N, 122.3321° W</p>
           </div>
         </div>
@@ -57,13 +53,31 @@ layout: default
       </div>
     </div>
   </div>
+</div>
+
+<div class="hero is-medium hero-body is-round has-background-link">
+  <div class="hero-body">
+    <p class="subtitle is-1 my-6 intro-text has-text-centered">Crafting experiences at the intersection of code and design.</p>
+  </div>
+</div>
 
 
 
 
 
+
+<div class="grid is-col-min-3 my-6 is-gap-8">
 
   {% assign sorted_projects = site.projects | sort: "order" %}
   {% for project in sorted_projects %}
-  <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+
+  <a href="{{ project.url | relative_url }}" class="project-links card">
+      
+    <p class="has-text-weight-medium is-size-4 p-5">{{ project.title }}</p>
+    <p class="is-size-6 px-5 pb-5">{{ project.category }}</p>
+    <img src="{{ project.thumbnail | relative_url }}" class="card-image" alt="">
+      
+  </a>
   {% endfor %}
+
+</div>

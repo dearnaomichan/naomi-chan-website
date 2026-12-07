@@ -1,23 +1,38 @@
 ---
 ---
 
+
 @use "bulma" with (
 $text: #3B2508,
 $primary: #FABFFF,
-$link: #FABFFF,
+$link: #A8DB0E,
 $info:  #000000,
 $success: #3B2508,
 $dark: #3B2508,
 $light: #F9F7F0,
 $warning: #FF6E0D,
+$danger: #F0FF7E,
 $size-1: 4rem,
 $family-primary: "Geist Mono",
 $family-secondary: "DTGetaiGrotesk"
 );
 
 
-
 // ----------------------- custom css
+
+
+// BREAK POINTS
+// Bulma 1.0 Default Breakpoints
+$tablet: 769px;
+$desktop: 1024px;
+$widescreen: 1216px;
+$fullhd: 1408px;
+
+// Derived Max-Width Boundaries (for "until" rules)
+$mobile-max: $tablet - 1px;         // 768px
+$tablet-max: $desktop - 1px;        // 1023px
+$desktop-max: $widescreen - 1px;    // 1215px
+$widescreen-max: $fullhd - 1px;     // 1407px
 
 // FONTS
 
@@ -34,22 +49,48 @@ h1, h2, h3, h4, h5, h6, .title {
 }
 
 .title.is-huge {
-  font-size: 20rem
+  // font-size: 20rem;
+
+// Mobile only (up to 768px)
+@media screen and (max-width: #{$mobile-max}) {
+  font-size: 4rem;
+}
+
+// Tablet and up (769px+)
+@media screen and (min-width: #{$tablet}) {
+  font-size: 8rem;
+}
+
+// Desktop and up (1024px+)
+@media screen and (min-width: #{$desktop}) {
+  font-size: 12rem;
+}
+
+// widescreen and up (1216px+)
+@media screen and (min-width: #{$widescreen}) {
+  font-size: 18rem;
+}
+  
 }
 
 
-// Minimalist Navbar
+//  Navbar
 .navbar {
   border-bottom: 1px solid var(--bulma-border);
   padding: 0.5rem 0;
 
   .navbar-item {
     background-color: transparent !important;
-    letter-spacing: 0.04em;
+    // letter-spacing: 0.04em;
+    display: inline-block;
 
     &:hover {
       color: var(--bulma-primary);
     }
+  }
+
+  .navbar .navbar-item:hover {
+    color: inherit
   }
 
   // Keep mobile dropdown clean and flat
@@ -118,16 +159,24 @@ h1, h2, h3, h4, h5, h6, .title {
 }
 
 
-// LINE BREAK
+// Utility Classes
 
-  hr {
-    margin: .75rem 0;
-  }
+hr {
+  margin: .75rem 0;
+}
 
 
-  .is-round {
-    border-radius: 20px;
-  }
+.is-round {
+  border-radius: 20px;
+}
+
+
+// CARD
+.card-image {
+  
+}
+
+
 
 
 

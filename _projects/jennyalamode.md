@@ -1,9 +1,10 @@
 ---
 title: Jenny a la Mode 
 subtitle: Website design for illustrator
-image: /assets/images/jennyalamode.png
-year: 2020
 order: 3
+image: /assets/images/jennyalamode.png
+thumbnail: /assets/images/jennyalamode-thumbnail.gif
+year: 2020
 role: Web Designer
 category: Website Design
 ---
